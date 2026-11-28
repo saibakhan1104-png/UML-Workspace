@@ -1,0 +1,122 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>UML Workspace | Software Modeling</title>
+<style>
+:root{--bg:#eef3f2;--card:#fff;--ink:#14282b;--mut:#5d7376;--acc:#0e8a8c;--on:#fff;--bd:#d3e0de;--code:#e6efee;--side:#0f2a2e;--ok:#1f9d55;--bad:#d64545;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1517;--card:#122326;--ink:#e3f0ef;--mut:#8fa9ac;--acc:#3cc5c7;--on:#06191a;--bd:#223b3f;--code:#0c1a1c;--side:#07100f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b1517;--card:#122326;--ink:#e3f0ef;--mut:#8fa9ac;--acc:#3cc5c7;--on:#06191a;--bd:#223b3f;--code:#0c1a1c;--side:#07100f;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+.shell{display:flex;min-height:100vh}
+aside{width:250px;flex:none;background:var(--side);color:#e8f4f3;padding:20px 14px;display:flex;flex-direction:column;gap:6px}
+.brand{display:flex;gap:10px;align-items:center;margin-bottom:14px}.brand b{display:block;line-height:1.2}.brand small{opacity:.65}
+.logo{width:36px;height:36px;border-radius:9px;background:var(--acc);color:var(--on);display:grid;place-items:center;font-weight:800}
+#nav button{width:100%;text-align:left;background:none;border:1px solid transparent;color:inherit;border-radius:10px;padding:10px 12px;cursor:pointer;font:inherit;display:flex;gap:10px;align-items:center}
+#nav button.on{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2)}
+#nav i{font-style:normal;font-size:20px;color:#6fe0e2}#nav span{display:block;font-size:12px;opacity:.65}
+.note{font-size:12px;opacity:.55;margin-top:auto}
+.panel{flex:1;min-width:0;padding:24px 26px 40px;max-width:960px}
+h2{margin:0;font-size:28px}.lead{color:var(--mut);margin:2px 0 14px}
+.seg{display:inline-flex;background:var(--code);border:1px solid var(--bd);border-radius:12px;padding:4px;margin-bottom:18px;flex-wrap:wrap}
+.seg button{border:0;background:none;padding:8px 16px;border-radius:9px;font:inherit;color:var(--mut);cursor:pointer}
+.seg button.on{background:var(--acc);color:var(--on);font-weight:700}
+details,.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;margin-bottom:12px}
+summary{cursor:pointer;padding:12px 16px;font-weight:700}details>div{padding:0 16px 14px}.card{padding:14px 16px}
+details>div p{margin:.5em 0}ul,ol{margin:.4em 0;padding-left:20px}
+code,pre{background:var(--code);border-radius:6px;font:13px/1.5 ui-monospace,Consolas,monospace}code{padding:1px 5px}pre{padding:10px 12px;overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{border:1px solid var(--bd);padding:6px 9px;text-align:left}th{background:var(--code)}
+.svgw{overflow-x:auto;touch-action:pan-y}svg{width:100%;min-width:560px;height:auto;display:block}
+.tray{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;min-height:40px;padding:10px;border:2px dashed var(--bd);border-radius:12px}
+.chip{background:var(--acc);color:var(--on);padding:6px 14px;border-radius:20px;cursor:grab;user-select:none;touch-action:none;font-weight:600}
+.chip.sel{outline:3px solid var(--ink)}.chip.used{display:none}
+.ghost{position:fixed;pointer-events:none;z-index:20;transform:translate(-50%,-50%);box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.msg{padding:10px 12px;border-left:4px solid var(--acc);background:var(--code);border-radius:0 8px 8px 0;margin-top:8px}.msg.bad{border-color:var(--bad)}.msg.good{border-color:var(--ok)}
+.ctl{display:flex;gap:8px;margin-top:10px}.ctl button{border:1px solid var(--bd);background:var(--code);color:var(--ink);border-radius:8px;padding:7px 14px;cursor:pointer;font:inherit}
+.s{fill:none;stroke:var(--ink);stroke-width:1.5}.fi{fill:var(--ink)}.bx{fill:var(--card);stroke:var(--ink);stroke-width:1.5}
+.t{fill:var(--ink);font:12.5px system-ui,sans-serif}.tb{font-weight:700}.mu{fill:var(--mut);font-size:11px}.d{stroke-dasharray:5 4}
+.slot{fill:none;stroke:var(--acc);stroke-width:2;stroke-dasharray:6 4;pointer-events:all}.slot.ok{fill:var(--card);stroke:var(--ok);stroke-dasharray:none}
+@media(max-width:760px){.shell{flex-direction:column}aside{width:auto;flex-direction:row;flex-wrap:wrap;padding:12px}.brand{margin:0 8px 0 0}#nav{display:flex;gap:6px;flex-wrap:wrap}#nav button{width:auto;padding:6px 10px}#nav span,.note{display:none}.panel{padding:18px 14px}}
+</style></head><body>
+<div class="shell"><aside><div class="brand"><div class="logo">U</div><div><b>UML Workspace</b><small>Software Modeling</small></div></div><nav id="nav"></nav><div class="note">Based on the “Software Modeling – UML” lecture slides (Lethbridge &amp; Laganière, 2005).</div></aside><section class="panel" id="app"></section></div>
+<script>
+const X=(a,b,c,d,k='')=>`<line class="s ${k}" x1="${a}" y1="${b}" x2="${c}" y2="${d}"/>`;
+const T=(x,y,s,k='',a='middle')=>`<text class="t ${k}" x="${x}" y="${y}" text-anchor="${a}">${s}</text>`;
+const E=(x,y,rx,s)=>`<ellipse class="bx" cx="${x}" cy="${y}" rx="${rx}" ry="26"/>`+T(x,y+4,s);
+const A=(x,y,n)=>`<circle class="bx" cx="${x}" cy="${y}" r="9"/>`+X(x,y+9,x,y+34)+X(x-14,y+18,x+14,y+18)+X(x,y+34,x-12,y+52)+X(x,y+34,x+12,y+52)+T(x,y+68,n);
+const R=(x,y,w,h,k='bx')=>`<rect class="${k}" x="${x}" y="${y}" width="${w}" height="${h}"/>`;
+const CH=(x,y,n)=>R(x,y,150,26)+T(x+75,y+18,n,'tb');
+const CB=(x,y,l)=>R(x,y+26,150,48)+l.map((s,i)=>T(x+8,y+26+15*(i+1),s,'','start')).join('');
+const CL=(x,y,n,l)=>CH(x,y,n)+CB(x,y,l);
+const AR=(a,b,c,d,r)=>`<line class="s${r?' d':''}" x1="${a}" y1="${b}" x2="${c}" y2="${d}" marker-end="url(#${r?'op':'ar'})"/>`;
+const M=(a,b,y,l,r)=>AR(a,y,b,y,r)+T((a+b)/2,y-5,l);
+const LL=(xs,ns)=>xs.map((x,i)=>R(x-52,8,104,26)+T(x,25,ns[i],'tb')+X(x,34,x,336,'d')).join('');
+const LS=xs=>xs.map(x=>X(x,34,x,336,'d')).join('');
+const ACT=(x,a,b)=>R(x-6,a,12,b-a);
+const FR=(x,y,w,h,k)=>`<rect class="s" x="${x}" y="${y}" width="${w}" height="${h}"/>`+R(x,y,38,17)+T(x+19,y+13,k,'tb');
+const TRI=(x,y)=>`<polygon class="bx" points="${x},${y} ${x-8},${y+15} ${x+8},${y+15}"/>`;
+const DF=(x,y)=>`<polygon class="fi" points="${x},${y} ${x-8},${y+12} ${x},${y+24} ${x+8},${y+12}"/>`;
+const DH=(x,y)=>`<polygon class="bx" points="${x},${y} ${x+12},${y-6} ${x+24},${y} ${x+12},${y+6}"/>`;
+const svg=(h,g)=>`<svg viewBox="0 0 640 ${h}" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 1L9 5L0 9z" class="fi"/></marker><marker id="op" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1L9 5L1 9" class="s"/></marker></defs>${g}</svg>`;
+const xs=[70,220,380,540];
+const sl=(x,y,w,h,a,hint,r=6)=>({x,y,w,h,a,hint,r});
+
+const D=[
+{name:'Use Case Diagram',ic:'◎',short:'What the system does',sub:'Functionality from the user’s point of view — not internal structure.',h:300,
+theory:[
+['What is a use case diagram?','<ul><li><b>Actor</b> — stick figure outside the system (person or another system).</li><li><b>Use case</b> — ellipse naming one goal, e.g. <code>PlaceOrder</code>.</li><li><b>System boundary</b> — rectangle with the system name.</li><li><b>Communication relationship</b> — plain line from actor to use case.</li></ul><p>Slide example (Mail order system): Customer → PlaceOrder, CancelOrder, CheckOrderStatus, SendCatalog; Shipping Company and Dispatcher → ShipProduct.</p>'],
+['Use case specification','<table><tr><th>Field</th><th>Meaning</th></tr><tr><td>Name / ID</td><td>e.g. PayVAT, UC1</td></tr><tr><td>Actors</td><td>Who is involved</td></tr><tr><td>Preconditions</td><td>State before it can begin</td></tr><tr><td>Flow of events</td><td>Numbered steps; branches (“2. If … 2.1 …”) and rare For/While loops</td></tr><tr><td>Postconditions</td><td>State when it is over</td></tr><tr><td>Alternative flow</td><td>May happen at any time, e.g. the user leaves the screen</td></tr></table>'],
+['Generalization, «include», «extend»','<ul><li><b>Generalization</b> — specialised use case or actor (<i>Open file</i> → <i>by typing name</i> / <i>by browsing</i>; System Administrator is an Ordinary User). Hollow triangle.</li><li><b>«include»</b> — complex or reused <u>part of the normal flow</u> (<i>Browse for file</i>). Dashed arrow points to the included use case.</li><li><b>«extend»</b> — complex or reused <u>branching flow</u> (<i>Attempt to open file that does not exist</i>). Dashed arrow points to the base use case.</li></ul>']],
+how:['Draw the system boundary and name it.','Put actors outside, use cases (verb phrases) inside.','Connect actors with lines; add «include» / «extend» as dashed arrows.'],
+stat:R(150,10,320,280,'s')+T(310,30,'Online Shop','tb')+X(110,110,180,75)+X(110,110,180,150)+X(110,110,180,225)+X(525,110,320,150)+AR(300,170,345,182,1)+T(345,168,'«include»','mu'),
+slots:[sl(10,95,100,30,'Customer','Primary actor who shops'),sl(525,95,105,30,'Payment Gateway','External system actor'),sl(180,55,140,40,'Place Order','The goal that creates an order',20),sl(180,130,140,40,'Make Payment','It needs card verification («include»)',20),sl(180,205,140,40,'Check Status','Customer views order progress',20),sl(335,180,120,40,'Verify Card','The included use case',20)],
+ex:{intro:'Blood Donor Finder and Emergency Request System — use case diagram.',h:360,
+g:R(150,10,380,345,'s')+T(340,28,'Blood Donor Finder','tb')+A(60,70,'Donor')+A(60,215,'Recipient')+A(590,275,'Hospital')+E(290,75,70,'Register Donor')+E(290,135,72,'Respond to Request')+E(290,195,62,'Search Donor')+E(290,255,72,'Post Blood Request')+E(290,315,68,'Record Donation')+E(465,170,48,'Login')+E(465,255,54,'Send Notification')+X(76,92,220,76)+X(76,100,220,132)+X(76,232,228,198)+X(76,240,220,252)+X(576,295,358,314)+AR(352,190,419,176,1)+AR(344,236,430,194,1)+AR(362,255,411,255,1)+T(388,177,'«include»','mu')+T(392,232,'«include»','mu')+T(386,248,'«include»','mu'),
+notes:['Actors: <b>Donor</b>, <b>Recipient</b> (patient or family), <b>Hospital</b>.','Login is an <b>«include»</b> of Search Donor and Post Blood Request; Post Blood Request always includes Send Notification.','Each ellipse needs a specification table, e.g. Post Blood Request — precondition: Recipient is logged in; postcondition: request is open and donors are notified; alternative flow: no matching donor.']}},
+{name:'Class Diagram',ic:'▤',short:'System structure',sub:'Static structure: classes, members and relationships.',h:340,
+theory:[
+['Classes, associations, multiplicity','<p>Compartments: name, attributes, operations. Visibility: <code>+</code> public, <code>-</code> private. Operation: <code>name(param: type): returnType</code>.</p><p>An association links <b>instances</b>; multiplicity at each end: <code>1</code>, <code>*</code>, <code>0..1</code>, <code>1..*</code>. It may carry a name (<i>worksFor</i>), roles, a direction arrow (Day → Note) or be reflexive (Course prerequisite / successor).</p>'],
+['Aggregation vs composition','<table><tr><th></th><th>Aggregation ◇</th><th>Composition ◆</th></tr><tr><td>Meaning</td><td>part–whole</td><td>strong part–whole</td></tr><tr><td>Parts shared?</td><td>Yes</td><td>No</td></tr><tr><td>Who creates parts?</td><td>Passed in from outside</td><td>The whole creates them</td></tr></table><pre>// aggregation\nOrder(Address a){ addr = a; }\n// composition\nBuilding(){ livingRoom = new Room(); }\n// no getter exposes the Room</pre>'],
+['Generalization and interfaces','<ul><li><b>Generalization</b>: superclass → subclasses, implemented with <code>extends</code>; the label (discriminator) names the criterion.</li><li><b>Interface</b> («interface» Cashier: withdraw, deposit): a contract that unrelated classes (Employee, ATM) can both fulfil. Dashed triangle arrow or lollipop.</li></ul>']],
+how:['Name the main domain classes.','Add attributes and operations.','Connect them: association (line), aggregation ◇, composition ◆, generalization △.'],
+stat:CB(30,10,['- name: String','+ getName()'])+CB(30,125,['- email: String','+ placeOrder()'])+CB(255,125,['- date: Date','+ total(): double'])+CB(480,125,['- city: String'])+CB(255,245,['- quantity: int'])+CB(480,245,['- price: double'])+X(180,162,255,162)+T(188,155,'1','mu')+T(240,155,'*','mu')+X(405,282,480,282)+T(412,275,'*','mu')+T(468,275,'1','mu')+DF(330,199)+X(330,223,330,245)+T(344,214,'1','mu')+T(338,240,'*','mu','start')+DH(405,162)+X(429,162,480,162)+T(434,155,'*','mu')+T(468,155,'1','mu')+TRI(105,84)+X(105,99,105,125),
+slots:[sl(30,10,150,26,'Person','Superclass — the triangle points to it',0),sl(30,125,150,26,'Customer','Subclass of Person; places orders',0),sl(255,125,150,26,'Order','Owns its lines (◆) and has a shared Address (◇)',0),sl(480,125,150,26,'Address','Shareable part of an Order (◇)',0),sl(255,245,150,26,'OrderLine','Part of Order; refers to a Product',0),sl(480,245,150,26,'Product','Has a price; many lines refer to it',0)],
+ex:{intro:'Blood Donor Finder and Emergency Request System — class diagram with six core classes.',h:340,
+g:CL(30,20,'Recipient',['- name','- phone','+ postRequest()'])+CL(245,20,'BloodRequest',['- bloodGroup','- urgency','- status'])+CL(460,20,'Hospital',['- name','- city','+ recordDonation()'])+CL(30,190,'Donor',['- bloodGroup','- lastDonation','- city'])+CL(245,190,'Notification',['- message','- sentAt'])+CL(460,190,'DonationRecord',['- date','- units'])+X(180,57,245,57)+T(188,50,'1','mu')+T(232,50,'*','mu')+X(395,57,460,57)+T(402,50,'*','mu')+T(448,50,'1','mu')+DF(320,94)+X(320,118,320,190)+T(334,112,'1','mu')+T(330,184,'*','mu','start')+X(535,94,535,190)+T(543,108,'1','mu')+T(543,184,'*','mu')+X(180,227,245,227)+T(188,220,'1','mu')+T(232,220,'*','mu')+`<polyline class="s" points="105,264 105,320 535,320 535,264"/>`+T(113,282,'1','mu')+T(543,282,'*','mu'),
+notes:['<b>Recipient 1—* BloodRequest</b>; <b>Hospital 1—* BloodRequest</b> (where blood is needed).','<b>Composition</b>: a BloodRequest creates and owns its Notifications; they are never shared.','<b>Donor 1—* Notification</b>, <b>Donor 1—* DonationRecord</b>, <b>Hospital 1—* DonationRecord</b>.','<pre>class BloodRequest {\n  private List&lt;Notification&gt; notifications = new ArrayList&lt;&gt;();\n  void notifyDonor(Donor d){\n    notifications.add(new Notification(d, this));\n  }\n}</pre>']}},
+{name:'Sequence Diagram',ic:'⇢',short:'How objects interact',sub:'How objects collaborate over time to realise one use case.',h:340,
+theory:[
+['Why and notation','<p>A class diagram does <b>not</b> show how objects collaborate to realise a use case. A sequence diagram does, in time order (top to bottom).</p><ul><li><b>Object</b> box (<code>:CourseSection</code>) + dashed <b>lifeline</b>; <b>activation</b> rectangle = method executing.</li><li><b>Message</b>: solid arrow with the operation name; <b>create</b>: dashed arrow to a new object; <b>return</b>: dashed arrow back.</li></ul>'],
+['Fragments: opt, alt, loop','<ul><li><b>opt [guard]</b> — only if the guard is true (<code>[hasPrerequisite]</code> → create Registration).</li><li><b>alt</b> — alternatives split by a dashed line: <code>[condition1]</code>, <code>[else]</code>.</li><li><b>loop</b> — e.g. <code>0..numPurchases</code>: Bill asks each Purchase for getSubtotal → Item getUnitPrice.</li></ul>'],
+['Consistency with the class diagram','<p>Every message must be an <b>operation of the receiving class</b>, and the two objects must be connected by an <b>association</b> (e.g. <code>addToRegistrationList</code> is in CourseSection; Registration links CourseSection and Student).</p>']],
+how:['Place the participating objects with their lifelines.','Add activation bars and messages top to bottom.','Add returns and fragments (opt / alt / loop).'],
+stat:LS(xs)+ACT(220,65,326)+ACT(380,95,296)+ACT(540,125,166)+ACT(540,195,236)+M(70,214,75,'placeOrder()')+M(226,374,105,'submit(order)')+M(386,534,135,'checkStock(items)')+M(534,386,160,'inStock',1)+M(214,76,322,'result',1)+`<rect class="s" x="200" y="175" width="370" height="125"/>`+T(246,189,'[inStock]','mu','start')+M(386,534,212,'save(order)')+M(534,386,232,'ok',1)+X(200,252,570,252,'d')+T(246,266,'[else]','mu','start')+M(374,226,288,'rejectOrder()',1),
+slots:[sl(18,8,104,26,'Customer','The actor who starts placeOrder()',0),sl(168,8,104,26,':WebUI','Receives placeOrder, calls submit',0),sl(328,8,104,26,':OrderService','Checks stock and saves the order',0),sl(488,8,104,26,':Database','Stores the order',0),sl(200,175,38,17,'alt','Fragment keyword with [inStock] / [else]',0)],
+ex:{intro:'Blood Donor Finder — use case “Post Blood Request”, realised by the classes from the class diagram.',h:340,
+g:LL(xs,['Recipient',':RequestForm',':BloodRequest',':Notification'])+ACT(220,65,326)+ACT(380,95,296)+ACT(540,125,166)+M(70,214,75,'submit(group, urgency)')+M(226,374,105,'create(request)')+M(386,534,135,'notifyDonors(group)')+M(534,386,160,'donorCount',1)+FR(200,175,370,125,'alt')+T(246,189,'[donorCount > 0]','mu','start')+`<path class="s" d="M386,205 h34 v18 h-34" marker-end="url(#ar)"/>`+T(426,218,'setStatus(OPEN)','','start')+M(374,226,248,'requestPosted',1)+X(200,262,570,262,'d')+T(246,276,'[else]','mu','start')+M(374,226,292,'noDonorFound',1)+M(214,76,322,'confirmation',1),
+notes:['Participants match the class diagram: <code>BloodRequest</code> owns the <code>Notification</code> objects it creates.','Each message is an operation of the receiving class (<code>notifyDonors</code> in Notification, <code>setStatus</code> in BloodRequest).','The <b>alt</b> fragment covers both outcomes: donors found (request becomes OPEN) or none (recipient is told).']}}
+];
+const MOD=['📘 Theory','✏️ Drawing','🚀 Project Example'];
+let t=0,m=0,sel=null,msg='Drag a label onto its dashed slot (or tap a label, then tap a slot).',cls='';
+const P=D.map(()=>({}));
+const nav=document.getElementById('nav'),app=document.getElementById('app');
+const done=i=>D[i].slots.filter((s,j)=>P[i][j]).length;
+function render(){
+nav.innerHTML=D.map((x,i)=>`<button data-t="${i}" class="${i==t?'on':''}"><i>${x.ic}</i><div>${x.name}<span>${x.short}${done(i)?' · '+done(i)+'/'+x.slots.length+' drawn':''}</span></div></button>`).join('');
+const d=D[t];let b='';
+if(m==0)b=d.theory.map((x,i)=>`<details${i==0?' open':''}><summary>${x[0]}</summary><div>${x[1]}</div></details>`).join('');
+if(m==1){const sv=svg(d.h,d.stat+d.slots.map((s,j)=>`<g data-slot="${j}"><rect class="slot${P[t][j]?' ok':''}" x="${s.x}" y="${s.y}" width="${s.w}" height="${s.h}" rx="${s.r}"/>${T(s.x+s.w/2,s.y+s.h/2+4,P[t][j]?s.a:'drop',P[t][j]?'tb':'mu')}</g>`).join(''));
+const chips=d.slots.map((s,j)=>({s,j})).filter(o=>!P[t][o.j]).sort((a,c)=>(a.j*5%7)-(c.j*5%7));
+b=`<div class="card"><b>How to draw it</b><ol>${d.how.map(x=>`<li>${x}</li>`).join('')}</ol></div><div class="card"><div class="svgw" id="cv">${sv}</div><div class="tray" id="tray">${chips.length?chips.map(o=>`<span class="chip${sel===o.j?' sel':''}" data-j="${o.j}">${o.s.a}</span>`).join(''):'<b>🎉 Diagram complete!</b>'}</div><div class="msg ${cls}">${msg}</div><div class="ctl"><button data-a="reset">↺ Reset</button><button data-a="show">Show answer</button></div></div>`;}
+if(m==2)b=`<div class="card"><p><b>${d.ex.intro}</b></p><div class="svgw">${svg(d.ex.h,d.ex.g)}</div></div><div class="card"><b>How to read it</b><ul>${d.ex.notes.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
+app.innerHTML=`<h2>${d.name}</h2><p class="lead">${d.sub}</p><div class="seg">${MOD.map((n,i)=>`<button data-m="${i}" class="${i==m?'on':''}">${n}</button>`).join('')}</div>${b}`;}
+function place(j,k){const s=D[t].slots[k],c=D[t].slots[j];
+if(s.a===c.a){P[t][k]=1;sel=null;cls='good';msg=`✓ ${s.a} placed. ${s.hint}.`;}else{cls='bad';msg=`✗ “${c.a}” doesn’t go there. Hint: ${s.hint}.`;}render();}
+nav.onclick=e=>{const b=e.target.closest('button');if(b){t=+b.dataset.t;sel=null;cls='';msg='Drag a label onto its dashed slot (or tap a label, then tap a slot).';render()}};
+app.onclick=e=>{const b=e.target.closest('button');if(b){if(b.dataset.m!=null){m=+b.dataset.m;render()}else if(b.dataset.a=='reset'){P[t]={};sel=null;cls='';msg='Reset. Start again!';render()}else if(b.dataset.a=='show'){D[t].slots.forEach((s,j)=>P[t][j]=1);cls='';msg='Answer shown.';render()}return}
+const g=e.target.closest('[data-slot]');if(g&&sel!==null&&!P[t][g.dataset.slot])place(sel,+g.dataset.slot);
+else{const c=e.target.closest('.chip');if(c){sel=sel===+c.dataset.j?null:+c.dataset.j;render()}}};
+let gh=null,gj=null,sx=0,sy=0,mv=false;
+app.addEventListener('pointerdown',e=>{const c=e.target.closest('.chip');if(!c)return;gj=+c.dataset.j;sx=e.clientX;sy=e.clientY;mv=false;gh=c.cloneNode(true);gh.classList.add('ghost');gh.style.display='none';document.body.appendChild(gh)});
+addEventListener('pointermove',e=>{if(!gh)return;if(Math.abs(e.clientX-sx)+Math.abs(e.clientY-sy)>6)mv=true;if(mv){gh.style.display='block';gh.style.left=e.clientX+'px';gh.style.top=e.clientY+'px'}});
+addEventListener('pointerup',e=>{if(!gh)return;const was=mv;gh.remove();gh=null;if(!was)return;const g=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-slot]');if(g&&!P[t][g.dataset.slot]){e.preventDefault();place(gj,+g.dataset.slot);app.dataset.sup=1;setTimeout(()=>delete app.dataset.sup,0)}});
+app.addEventListener('click',e=>{if(app.dataset.sup)e.stopPropagation()},true);
+render();
+</script></body></html>
